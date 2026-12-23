@@ -2,6 +2,8 @@
 
 - [Fixed] Changing the system's maximum Fear no longer makes the next click on the tracker set a wrong Fear value; the tracker now redraws with the new maximum
 - [Fixed] The first Fear change in a new world is no longer lost
+- [Fixed] The eye button now hides the tracker the first time it is used in a world
+- [Fixed] A tracker hidden from players no longer blocks their clicks on the canvas
 
 # 1.3.0
 

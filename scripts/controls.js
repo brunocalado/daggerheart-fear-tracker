@@ -45,13 +45,12 @@ export function createControlBtn(type, onClick, sizeClass = "") {
 
 /**
  * Creates the eye-icon button that toggles tracker visibility.
- * @param {string} [sizeClass]
+ * applyVisibility sets the icon for the current state once the button is in the page.
  * @returns {HTMLElement}
  */
-export function createVisibilityBtn(sizeClass = "") {
+export function createVisibilityBtn() {
     const eye = document.createElement("i");
-    const isVisible = game.settings.get(MODULE_ID, VISIBILITY_SETTING);
-    eye.className = `${isVisible ? "fas fa-eye" : "fas fa-eye-slash"} visibility-icon ${sizeClass}`;
+    eye.className = "fas fa-eye visibility-icon";
 
     eye.addEventListener("mousedown", (e) => {
         e.stopPropagation();
@@ -70,23 +69,22 @@ export function createVisibilityBtn(sizeClass = "") {
 }
 
 /**
- * Updates tracker opacity and the eye-icon class when the visibility setting changes.
- * No-op when visibilityMode is not "button".
+ * Applies the "button" visibility mode to the tracker. A hidden tracker stays dimmed for the GM,
+ * who needs the eye button to bring it back, and disappears for players.
  */
-export function toggleVisibilityUI() {
-    const mode = game.settings.get(MODULE_ID, "visibilityMode");
-    if (mode !== "button") return;
+export function applyVisibility() {
+    if (game.settings.get(MODULE_ID, "visibilityMode") !== "button") return;
+    const el = document.getElementById("fear-tracker-container");
+    if (!el) return;
 
     const visible = game.settings.get(MODULE_ID, VISIBILITY_SETTING);
-    const opacity = visible ? "1" : (game.user.isGM ? "0.5" : "0");
-    const iconClass = visible ? "fas fa-eye" : "fas fa-eye-slash";
+    el.style.opacity = visible ? "1" : (game.user.isGM ? "0.5" : "0");
+    // Opacity alone would leave an invisible bar taking the clicks meant for the canvas.
+    el.style.visibility = visible || game.user.isGM ? "visible" : "hidden";
 
-    const el = document.getElementById("fear-tracker-container");
-    if (el) el.style.opacity = opacity;
-
-    document.querySelectorAll(".visibility-icon").forEach(icon => {
-        icon.className = `${iconClass} visibility-icon ${icon.classList.contains("small") ? "small" : ""}`;
-    });
+    const icon = el.querySelector(".visibility-icon");
+    icon?.classList.toggle("fa-eye", visible);
+    icon?.classList.toggle("fa-eye-slash", !visible);
 }
 
 /**

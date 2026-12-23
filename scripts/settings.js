@@ -1,4 +1,5 @@
 import { MODULE_ID, VISIBILITY_SETTING, BUILTIN_THEME_CHOICES } from "./constants.js";
+import { applyVisibility } from "./controls.js";
 import { applyPulseColor, checkAndHideSystemBar } from "./helpers.js";
 import { reRender } from "./renderer.js";
 import { EffectsSettingsApp } from "./apps/effects-settings-app.js";
@@ -128,6 +129,8 @@ export function registerSettings() {
         scope: "client", config: true, type: Boolean, default: true, onChange: () => checkAndHideSystemBar()
     });
 
-    game.settings.register(MODULE_ID, VISIBILITY_SETTING, { scope: "world", config: false, type: Boolean, default: true });
+    game.settings.register(MODULE_ID, VISIBILITY_SETTING, {
+        scope: "world", config: false, type: Boolean, default: true, onChange: () => applyVisibility()
+    });
     game.settings.register(MODULE_ID, "largeTrackerPosition", { scope: "client", config: false, type: Object, default: { top: "100px", left: "100px" } });
 }

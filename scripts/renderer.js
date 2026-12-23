@@ -1,6 +1,6 @@
-import { MODULE_ID, VISIBILITY_SETTING } from "./constants.js";
+import { MODULE_ID } from "./constants.js";
 import { getFear, getMaxFear, getThemeAsset, refreshAutoVisibility } from "./helpers.js";
-import { changeFear, createControlBtn, createVisibilityBtn, setupDrag } from "./controls.js";
+import { applyVisibility, changeFear, createControlBtn, createVisibilityBtn, setupDrag } from "./controls.js";
 
 /**
  * Redraws the pips for the current Fear and brings an auto-hidden tracker back.
@@ -76,13 +76,6 @@ export function renderLargeTracker() {
     container.style.left = pos.left || "100px";
     container.style.top = pos.top || "100px";
     if (scale !== 1.0) container.style.transform = `scale(${scale})`;
-
-    if (visibilityMode === "none" || visibilityMode === "auto") {
-        container.style.opacity = "1";
-    } else {
-        const visible = game.settings.get(MODULE_ID, VISIBILITY_SETTING);
-        container.style.opacity = visible ? "1" : (isGM ? "0.5" : "0");
-    }
 
     const sliderWrapper = document.createElement("div");
     sliderWrapper.className = "fear-slider-wrapper";
@@ -183,6 +176,9 @@ export function renderLargeTracker() {
     container.appendChild(sliderWrapper);
     setupDrag(container, "largeTrackerPosition");
     document.body.appendChild(container);
+    // Must run before updateUI: that one reads the layout, and a change of opacity after it would
+    // play the fade and show a hidden tracker to players on every draw.
+    applyVisibility();
 
     if (visibilityMode === "auto") {
         container.addEventListener("mouseenter", refreshAutoVisibility);

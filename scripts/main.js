@@ -1,7 +1,6 @@
 import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, SYSTEM_HOMEBREW_SETTING, VISIBILITY_SETTING } from "./constants.js";
 import { applyPulseColor, checkAndHideSystemBar } from "./helpers.js";
 import { registerSettings } from "./settings.js";
-import { toggleVisibilityUI } from "./controls.js";
 import { updatePips, reRender, initializeTracker } from "./renderer.js";
 import { registerTheme } from "./theme-api.js";
 
@@ -75,30 +74,6 @@ for (const hook of ["createSetting", "updateSetting"]) {
         if (FEAR_SETTING_KEYS.includes(setting.key)) updatePips();
     });
 }
-
-Hooks.on("updateSetting", (setting) => {
-    if (setting.key === `${MODULE_ID}.${VISIBILITY_SETTING}`) {
-        toggleVisibilityUI();
-    }
-
-    if (setting.key.startsWith(MODULE_ID)) {
-        if (setting.key.includes("pulseColor")) {
-            applyPulseColor();
-        } else if (
-            setting.key.includes("pipTintColor") ||
-            setting.key.includes("enablePulse") ||
-            setting.key.includes("enableScaleAnimation") ||
-            setting.key.includes("trackerSize") ||
-            setting.key.includes("theme") ||
-            setting.key.includes("showControlButtons") ||
-            setting.key.includes("visibilityMode")
-        ) {
-            reRender();
-        } else if (setting.key.includes("hideSystemBar")) {
-            checkAndHideSystemBar();
-        }
-    }
-});
 
 let resizeTimeout;
 window.addEventListener("resize", () => {

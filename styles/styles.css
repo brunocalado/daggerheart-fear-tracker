@@ -12,8 +12,8 @@
     display: flex;
     justify-content: center;
     pointer-events: none;
-    transition: opacity 0.5s ease;
-    transform-origin: top left; 
+    transition: opacity 0.5s ease, visibility 0.5s;
+    transform-origin: top left;
 }
 
 .fear-slider-wrapper {
