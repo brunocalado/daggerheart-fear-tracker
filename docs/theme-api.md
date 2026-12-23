@@ -1,8 +1,9 @@
 # Theme API
 
 Other modules can add their own entry to the Fear Tracker's **Theme** setting dropdown by
-calling `registerTheme()`. Once registered, players simply pick the new theme from the
-existing "Theme" setting — no separate configuration screen is needed.
+calling `registerTheme()`. Once registered, the GM simply picks the new theme from the
+existing "Theme" setting — no separate configuration screen is needed. The setting applies to
+the whole world, so every player sees the theme the GM picked.
 
 ## Requirements
 
@@ -99,5 +100,5 @@ setting immediately — no reload beyond the normal "enable module" world reload
   built-in theme, or if any of the three asset paths can't be resolved.
 * Calling it twice with the same `id` overwrites the previous registration (a warning is
   logged to the console); it does not throw.
-* Registering a theme does not select it. Users still choose it manually from the "Theme"
+* Registering a theme does not select it. The GM still chooses it manually from the "Theme"
   dropdown in **Configure Settings → Module Settings**.

@@ -14,13 +14,12 @@ Adds a GM-controlled, animated slider bar for tracking Fear tokens in the Dagger
 
 ## Features
 
-- **Automatic Sync:** The tracker automatically syncs with the Daggerheart system's Fear resource. Changes in the character sheet update the tracker, and changes in the tracker update the sheet.
+- **Automatic Sync:** The tracker and the Daggerheart system share the same Fear value. When Fear changes anywhere in the system, the tracker updates, and changing it on the tracker changes it in the system. It also follows the maximum Fear set in the system.
 - **Visual Effects:**
   - **Glow & Breath:** Active fear tokens pulse and breathe to draw attention.
-  - **Tremor:** The bar shakes briefly when Fear increases, adding impact to the moment.
 - **Customizable:**
-  - **Themes:** Choose from styles like **Stone** and **Stone Red**, or bring your own with the **Custom** theme.
-  - **Button Styles:** Select specific designs for control buttons (Standard, Round, Squared) or match the main theme.
+  - **Themes:** Choose between **Stone** and **Stone Red**, or use your own images.
+  - **Buttons:** Show or hide the +/- buttons. Without them, the GM still adds and removes Fear by clicking the tokens.
   - **Size & Width:** Easily switch between **Small**, **Normal**, and **Large** sizes and adjust the width to fit your screen.
   - **Tinting:** Apply color tints to active pips to match specific aesthetics using blend modes.
 - **Drag & Drop:** Place the tracker anywhere on your screen. Positions are saved per user.
@@ -30,19 +29,25 @@ Adds a GM-controlled, animated slider bar for tracking Fear tokens in the Dagger
 
 Go to the **"Configure Settings"** menu in Foundry VTT -> **"Module Settings"** tab.
 
-* **Theme:** Choose how the tracker looks. Includes **Stone**, **Stone Red**, and **Custom**.
-* **Buttons Theme:** Choose a specific style for the +/- buttons (e.g., Round, Squared) or use Custom images defined by the GM.
+The GM sets these for the whole table:
+
+* **Theme:** Choose how the tracker looks: **Stone** or **Stone Red**. Other modules can add more themes.
+* **Show +/- Buttons:** Show the buttons next to the bar that add or remove Fear. Only the GM sees them.
 * **Visibility Behavior:** Select the visibility logic:
   * **None:** Always visible.
-  * **Toggle Button:** Shows an eye icon to manually toggle visibility.
-  * **Auto-Hide:** Automatically reduces visibility after 10 seconds of inactivity.
-* **Tracker Size:** Select **Small**, **Normal**, or **Large**. (Recommended: Normal).
-* **Tracker Bar Width:** Adjust the width in pixels.
+  * **Toggle Button:** Gives the GM an eye icon that hides the tracker from the players and shows it again.
+  * **Auto-Hide:** The tracker turns half transparent after 10 seconds without the mouse over it.
 * **Visual Effects:** Click **"Configure Effects"** to open a dedicated menu for:
   * **Pulse/Breathing Effects:** Enable or disable animations.
   * **Pulse Glow Color:** Pick a custom color for the glowing effect (outer glow).
   * **Active Pip Tint Color:** Apply a color tint to the active tokens (e.g., `red`, `#00ff00`). Uses multiply blending to dye the texture naturally.
-* **Custom Images:** If using the "Custom" theme, you can upload your own images here.
+* **Custom Images:** Click **"Configure Custom Images"**, turn on **Use Custom Images** and pick your own images for the slider bar, the active pip and the inactive pip. An empty slot keeps the theme's image.
+
+Each player sets these for their own screen:
+
+* **Tracker Size:** Select **Small**, **Normal**, or **Large**. (Recommended: Normal).
+* **Tracker Bar Width:** Adjust the width in pixels.
+* **Hide Fear Tracker (Local):** Hides the tracker only for you.
 * **Hide System Bar:** Hides the Daggerheart system's own Fear bar for you, so Fear does not appear twice on screen.
 
 <p align="center">
@@ -69,7 +74,9 @@ FearTracker.Reset(100, 100);
 
 ## Manual Installation
 
-1. Copy this link: `https://raw.githubusercontent.com/brunocalado/daggerheart-fear-tracker/main/module.json`
+It needs Foundry VTT v14 and the Daggerheart system 2.14.1 or later.
+
+1. Copy this link: `https://github.com/brunocalado/daggerheart-fear-tracker/releases/latest/download/module.json`
 2. Open Foundry VTT.
 3. Go to the **"Add-on Modules"** tab and click **"Install Module"**.
 4. Paste the link into the **"Manifest URL"** box and click Install.
