@@ -1,4 +1,12 @@
-import { MODULE_ID } from "./constants.js";
+/*!
+ * Daggerheart: Fear Tracker
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+import { MODULE_ID, TRACKER_SCALES } from "./constants.js";
 import { getFear, getMaxFear, getThemeAsset, refreshAutoVisibility } from "./helpers.js";
 import { applyVisibility, changeFear, createControlBtn, createVisibilityBtn, setupDrag } from "./controls.js";
 
@@ -59,8 +67,7 @@ export function renderLargeTracker() {
     const isGM = game.user.isGM;
     const pos = game.settings.get(MODULE_ID, "largeTrackerPosition");
     const sizeSetting = game.settings.get(MODULE_ID, "trackerSize");
-    const sizeMap = { small: 0.6, normal: 1.0, large: 1.4 };
-    const scale = sizeMap[sizeSetting] || 1.0;
+    const scale = TRACKER_SCALES[sizeSetting] || 1.0;
     const pipTintColor = game.settings.get(MODULE_ID, "pipTintColor");
     const visibilityMode = game.settings.get(MODULE_ID, "visibilityMode");
 
@@ -188,11 +195,4 @@ export function renderLargeTracker() {
     }
 
     updateUI();
-}
-
-/**
- * Performs the initial render. Called once from the ready hook.
- */
-export function initializeTracker() {
-    reRender();
 }

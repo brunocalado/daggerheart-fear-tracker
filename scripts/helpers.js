@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Fear Tracker
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING } from "./constants.js";
 import { getCustomTheme } from "./theme-api.js";
 

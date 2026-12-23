@@ -1,7 +1,15 @@
-import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, SYSTEM_HOMEBREW_SETTING, VISIBILITY_SETTING } from "./constants.js";
+/*!
+ * Daggerheart: Fear Tracker
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, SYSTEM_HOMEBREW_SETTING, TRACKER_SCALES } from "./constants.js";
 import { applyPulseColor, applySystemBarVisibility } from "./helpers.js";
 import { registerSettings } from "./settings.js";
-import { updatePips, reRender, initializeTracker } from "./renderer.js";
+import { updatePips, reRender } from "./renderer.js";
 import { registerTheme } from "./theme-api.js";
 
 Hooks.once("init", () => {
@@ -18,21 +26,14 @@ Hooks.once("ready", async () => {
     try {
         applyPulseColor();
 
-        if (game.user.isGM) {
-            const isVisible = game.settings.get(MODULE_ID, VISIBILITY_SETTING);
-            if (isVisible === undefined) {
-                await game.settings.set(MODULE_ID, VISIBILITY_SETTING, true);
-            }
-
-            // Migration: the "custom" theme choice was replaced by the "Use Custom Images"
-            // toggle. Worlds still storing the old value need to be moved onto the new scheme.
-            if (game.settings.get(MODULE_ID, "theme") === "custom") {
-                await game.settings.set(MODULE_ID, "useCustomImages", true);
-                await game.settings.set(MODULE_ID, "theme", "stone");
-            }
+        // Migration: the "custom" theme choice was replaced by the "Use Custom Images"
+        // toggle. Worlds still storing the old value need to be moved onto the new scheme.
+        if (game.user.isGM && game.settings.get(MODULE_ID, "theme") === "custom") {
+            await game.settings.set(MODULE_ID, "useCustomImages", true);
+            await game.settings.set(MODULE_ID, "theme", "stone");
         }
 
-        initializeTracker();
+        reRender();
         applySystemBarVisibility();
 
         window.FearTracker = {
@@ -46,9 +47,7 @@ Hooks.once("ready", async () => {
                 const el = document.getElementById("fear-tracker-container");
                 if (!el) return;
 
-                const sizeSetting = game.settings.get(MODULE_ID, "trackerSize");
-                const sizeMap = { small: 0.6, normal: 1.0, large: 1.4 };
-                const scale = sizeMap[sizeSetting] || 1.0;
+                const scale = TRACKER_SCALES[game.settings.get(MODULE_ID, "trackerSize")] || 1.0;
                 const visualWidth = el.offsetWidth * scale;
 
                 const leftVal = x !== null ? (typeof x === "number" ? `${x}px` : x) : `${Math.max(0, (window.innerWidth / 2) - (visualWidth / 2))}px`;

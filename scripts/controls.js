@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Fear Tracker
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, VISIBILITY_SETTING } from "./constants.js";
 import { getFear, getMaxFear } from "./helpers.js";
 
@@ -19,14 +27,13 @@ export async function changeFear(delta) {
  * stopPropagation on mousedown prevents the parent drag handler from stealing the click.
  * @param {string} type - "plus" or "minus"
  * @param {Function} onClick
- * @param {string} [sizeClass]
  * @returns {HTMLButtonElement}
  */
-export function createControlBtn(type, onClick, sizeClass = "") {
+export function createControlBtn(type, onClick) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = type === "plus" ? "+" : "−";
-    btn.className = `control-btn control-btn-${type} ${sizeClass}`;
+    btn.className = `control-btn control-btn-${type}`;
     btn.setAttribute("aria-label", type === "plus" ? "Add Fear" : "Remove Fear");
 
     btn.addEventListener("mousedown", (e) => {

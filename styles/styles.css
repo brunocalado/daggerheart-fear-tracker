@@ -1,6 +1,14 @@
+/*!
+ * Daggerheart: Fear Tracker
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 /* Default CSS Variable */
 :root {
-    --fear-glow-color: #6a0dad; 
+    --fear-glow-color: #6a0dad;
 }
 
 /* Main Container */
@@ -16,7 +24,7 @@
     transform-origin: top left;
 }
 
-.fear-slider-wrapper {
+#fear-tracker-container .fear-slider-wrapper {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -25,20 +33,18 @@
     transform-origin: center;
 }
 
-#slider-bar {
+#fear-tracker-container #slider-bar {
     /* Image Fixes */
-    background-size: 100% auto; 
+    background-size: 100% auto;
     background-position: center;
     background-repeat: no-repeat;
-    
+
     /* Height configuration */
-    min-height: 60px; 
-    
+    min-height: 60px;
+
     /* Positioning Adjustments */
     margin-left: -15px;
     margin-right: -15px;
-    
-    /* No margin-top here per previous request */
 
     position: relative;
     display: flex;
@@ -46,7 +52,7 @@
 }
 
 /* Pips */
-.pip-container {
+#fear-tracker-container .pip-container {
     position: absolute;
     top: 0;
     left: 0;
@@ -56,7 +62,7 @@
     align-items: center;
 }
 
-.pip-wrapper {
+#fear-tracker-container .pip-wrapper {
     position: absolute;
     width: 23px;
     height: 30px;
@@ -65,23 +71,21 @@
     justify-content: center;
     align-items: center;
 
-    /* Center Alignment */
+    /* Center Alignment. The vertical offset (margin-top) is set in JS from the Size setting */
     top: 50%;
     transform: translateY(-50%);
-
-    /* Vertical Offset (margin-top) is now handled in JS based on Size setting */
 }
 
-.pip-wrapper.clickable {
+#fear-tracker-container .pip-wrapper.clickable {
     cursor: pointer;
 }
 
-.pip-wrapper.clickable:hover {
+#fear-tracker-container .pip-wrapper.clickable:hover {
     opacity: 0.7;
 }
 
 /* Standard Pip Image (and Tinted Div base) */
-.pip-img {
+#fear-tracker-container .pip-img {
     position: absolute;
     width: 23px;
     height: 30px;
@@ -95,23 +99,23 @@
 }
 
 /* .pip-active selector
-   This applies to both the simple <img> and the new Group Container (.pip-active-group).
+   This applies to both the simple <img> and the tinted group (.pip-active-group).
    The drop-shadow will apply to the whole group (image + tint).
 */
-.pip-active {
+#fear-tracker-container .pip-active {
     filter: drop-shadow(0 0 6px var(--fear-glow-color));
-    transition: opacity 1s ease, transform 0.2s; /* Add generic transition for group */
+    transition: opacity 1s ease, transform 0.2s;
     will-change: transform, filter, opacity;
 }
 
-/* TINTING SYSTEM 
+/* TINTING SYSTEM
    Structure:
    .pip-active-group (Container)
       -> .pip-active-base (Original Image)
       -> .pip-tint-layer (Color Overlay with Multiply)
 */
 
-.pip-active-group {
+#fear-tracker-container .pip-active-group {
     position: absolute;
     width: 23px;
     height: 30px;
@@ -119,7 +123,7 @@
     transform-origin: center center;
 }
 
-.pip-active-base {
+#fear-tracker-container .pip-active-base {
     width: 100%;
     height: 100%;
     position: absolute;
@@ -127,14 +131,14 @@
     left: 0;
 }
 
-.pip-tint-layer {
+#fear-tracker-container .pip-tint-layer {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    
+
     /* The magic: Multiply blends the color into the white parts of the image */
     mix-blend-mode: multiply;
 }
@@ -154,20 +158,20 @@
 }
 
 /* Classes applied by JS */
-.pip-active.pulse {
+#fear-tracker-container .pip-active.pulse {
     animation: fear-glow 2.5s infinite ease-in-out;
 }
 
-.pip-active.breathing {
+#fear-tracker-container .pip-active.breathing {
     animation: fear-breath 3s infinite ease-in-out;
 }
 
-.pip-active.pulse.breathing {
+#fear-tracker-container .pip-active.pulse.breathing {
     animation: fear-glow 2.5s infinite ease-in-out, fear-breath 3s infinite ease-in-out;
 }
 
 /* Control Buttons (pure CSS, no image assets) — solid faceted squares */
-.control-btn {
+#fear-tracker-container .control-btn {
     width: 26px;
     height: 26px;
     min-width: 0;
@@ -202,9 +206,12 @@
     transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 
-.control-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+#fear-tracker-container .control-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
 
-.control-btn:active {
+#fear-tracker-container .control-btn:active {
     transform: translateY(2px);
     filter: brightness(0.92);
     box-shadow:
@@ -215,7 +222,7 @@
 }
 
 /* Gold (left side) */
-.control-btn-minus {
+#fear-tracker-container .control-btn-minus {
     --btn-light: #f0c968;
     --btn-mid: #c99a2e;
     --btn-dark: #7a5a12;
@@ -225,7 +232,7 @@
 }
 
 /* Purple (right side) */
-.control-btn-plus {
+#fear-tracker-container .control-btn-plus {
     --btn-light: #a970e0;
     --btn-mid: #7434b8;
     --btn-dark: #3d1466;
@@ -234,10 +241,7 @@
     --btn-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
 }
 
-.control-btn.small { width: 14px; height: 14px; font-size: 9px; margin-top: 2px; border-radius: 2px; }
-.control-btn.medium { width: 19px; height: 19px; font-size: 11px; margin-top: 6px; border-radius: 3px; }
-
-.visibility-icon {
+#fear-tracker-container .visibility-icon {
     cursor: pointer;
     font-size: 24px;
     color: white;
@@ -246,55 +250,8 @@
     transition: opacity 0.2s;
 }
 
-.visibility-icon:hover { opacity: 0.8; }
-.visibility-icon.small { font-size: 16px; margin-left: 4px; margin-top: 2px; }
-
-/* Number Tracker */
-#number-fear-tracker {
-    position: fixed;
-    background: rgba(0, 0, 0, 0.75);
-    border: 1px solid #555;
-    border-radius: 8px;
-    padding: 5px;
-    z-index: 100;
-    cursor: move;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    transition: opacity 0.5s ease;
-}
-
-.number-header {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-    width: 100%;
-}
-
-.number-title {
-    flex: 1;
-    text-align: left;
-    font-size: 16px;
-    color: var(--color-text-light-primary);
-}
-
-.number-controls {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-}
-
-#number-fear-tracker-num-cont {
-    margin: 0 4px;
-    display: flex;
-    flex-shrink: 0;
-    justify-content: center;
-    align-items: center;
+#fear-tracker-container .visibility-icon:hover {
+    opacity: 0.8;
 }
 
 /* The system's own Fear bar, when "Hide System Bar" is on */
