@@ -72,37 +72,10 @@ export function refreshAutoVisibility() {
 }
 
 /**
- * Applies the CSS class that hides the system fear bar and enforces the system setting when applicable.
- * The CSS class is applied on every client; the world setting is enforced by the GM only.
- * @returns {Promise<void>}
+ * Shows or hides the system's own Fear bar on this client. Done with a class because the
+ * system's Appearance setting belongs to the user: a value written there from here could not be
+ * told apart from their own choice when this option is turned off.
  */
-export async function checkAndHideSystemBar() {
-    const shouldHide = game.settings.get(MODULE_ID, "hideSystemBar");
-
-    if (shouldHide) {
-        document.body.classList.add("dh-ft-hide-system-bar");
-    } else {
-        document.body.classList.remove("dh-ft-hide-system-bar");
-        return;
-    }
-
-    // The Appearance setting is world-scoped; only a GM may write it.
-    if (!CONFIG.DH || !game.user.isGM) return;
-
-    try {
-        const key = CONFIG.DH.SETTINGS.gameSettings.appearance;
-        const rawSettings = game.settings.get(CONFIG.DH.id, key);
-
-        // toObject handles Foundry v14 DataModel instances gracefully
-        const currentSettings = (typeof rawSettings.toObject === "function")
-            ? rawSettings.toObject()
-            : { ...rawSettings };
-
-        if (currentSettings.displayFear !== "hide") {
-            await game.settings.set(CONFIG.DH.id, key, { ...currentSettings, displayFear: "hide" });
-            console.log("Daggerheart Fear Tracker | System Fear Bar setting forced to 'hide'.");
-        }
-    } catch (err) {
-        console.warn("Daggerheart Fear Tracker | Failed to enforce system hide setting:", err);
-    }
+export function applySystemBarVisibility() {
+    document.body.classList.toggle("dh-ft-hide-system-bar", game.settings.get(MODULE_ID, "hideSystemBar"));
 }

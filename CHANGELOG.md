@@ -4,6 +4,7 @@
 - [Fixed] The first Fear change in a new world is no longer lost
 - [Fixed] The eye button now hides the tracker the first time it is used in a world
 - [Fixed] A tracker hidden from players no longer blocks their clicks on the canvas
+- [Fixed] Turning off "Hide System Bar" brings the system's Fear bar back. The module no longer writes to the system's Appearance settings. If the bar stays hidden because an earlier version changed it, choose Tokens or Bar in the system's Appearance Settings, under "Display Fear"
 
 # 1.3.0
 

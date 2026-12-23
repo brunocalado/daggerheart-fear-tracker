@@ -297,8 +297,7 @@
     align-items: center;
 }
 
-/* Force Hide System Bar Backup */
-/* Aplica-se apenas quando a classe é adicionada via JS ao body */
-body.dh-ft-hide-system-bar #resources:not(:hover):not(.minimized) {
+/* The system's own Fear bar, when "Hide System Bar" is on */
+body.dh-ft-hide-system-bar #resources {
     display: none !important;
 }

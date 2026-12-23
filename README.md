@@ -43,7 +43,7 @@ Go to the **"Configure Settings"** menu in Foundry VTT -> **"Module Settings"** 
   * **Pulse Glow Color:** Pick a custom color for the glowing effect (outer glow).
   * **Active Pip Tint Color:** Apply a color tint to the active tokens (e.g., `red`, `#00ff00`). Uses multiply blending to dye the texture naturally.
 * **Custom Images:** If using the "Custom" theme, you can upload your own images here.
-* **Hide System Bar:** Automatically sets the Daggerheart system's Fear bar setting to 'hide' to avoid visual clutter and duplication.
+* **Hide System Bar:** Hides the Daggerheart system's own Fear bar for you, so Fear does not appear twice on screen.
 
 <p align="center">
   <img src="docs/settings.webp">

@@ -1,6 +1,6 @@
 import { MODULE_ID, VISIBILITY_SETTING, BUILTIN_THEME_CHOICES } from "./constants.js";
 import { applyVisibility } from "./controls.js";
-import { applyPulseColor, checkAndHideSystemBar } from "./helpers.js";
+import { applyPulseColor, applySystemBarVisibility } from "./helpers.js";
 import { reRender } from "./renderer.js";
 import { EffectsSettingsApp } from "./apps/effects-settings-app.js";
 import { CustomImagesSettingsApp } from "./apps/custom-images-app.js";
@@ -125,8 +125,8 @@ export function registerSettings() {
     });
 
     game.settings.register(MODULE_ID, "hideSystemBar", {
-        name: "Hide System Bar", hint: "Automatically sets the Daggerheart system's Fear bar setting to 'hide'.",
-        scope: "client", config: true, type: Boolean, default: true, onChange: () => checkAndHideSystemBar()
+        name: "Hide System Bar", hint: "Hides the Daggerheart system's own Fear bar for you.",
+        scope: "client", config: true, type: Boolean, default: true, onChange: () => applySystemBarVisibility()
     });
 
     game.settings.register(MODULE_ID, VISIBILITY_SETTING, {

@@ -1,5 +1,5 @@
 import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, SYSTEM_HOMEBREW_SETTING, VISIBILITY_SETTING } from "./constants.js";
-import { applyPulseColor, checkAndHideSystemBar } from "./helpers.js";
+import { applyPulseColor, applySystemBarVisibility } from "./helpers.js";
 import { registerSettings } from "./settings.js";
 import { updatePips, reRender, initializeTracker } from "./renderer.js";
 import { registerTheme } from "./theme-api.js";
@@ -33,7 +33,7 @@ Hooks.once("ready", async () => {
         }
 
         initializeTracker();
-        checkAndHideSystemBar();
+        applySystemBarVisibility();
 
         window.FearTracker = {
             /**
