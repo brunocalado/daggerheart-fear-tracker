@@ -1,3 +1,8 @@
+# Unreleased
+
+- [Fixed] Changing the system's maximum Fear no longer makes the next click on the tracker set a wrong Fear value; the tracker now redraws with the new maximum
+- [Fixed] The first Fear change in a new world is no longer lost
+
 # 1.3.0
 
 - [Breaking][Changed] Requires Daggerheart system 2.12.8 or later

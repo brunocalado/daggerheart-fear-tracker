@@ -1,25 +1,17 @@
-import { MODULE_ID, VISIBILITY_SETTING } from "./constants.js";
-import { getMaxFearTokens } from "./helpers.js";
+import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, VISIBILITY_SETTING } from "./constants.js";
+import { getFear, getMaxFear } from "./helpers.js";
 
 /**
- * Increments or decrements leftSideCount by delta, clamped to [0, maxFear].
+ * Changes the system's Fear by delta, clamped to [0, max Fear].
  * No-op for non-GM clients.
  * @param {number} delta
  * @returns {Promise<void>}
  */
-export async function modifyCount(delta) {
+export async function changeFear(delta) {
     if (!game.user.isGM) return;
-    const current = game.settings.get(MODULE_ID, "leftSideCount");
-    const max = getMaxFearTokens();
-
-    let next = current + delta;
-    if (next < 0) next = 0;
-    if (next > max) next = max;
-
-    if (next !== current) {
-        // Setting change triggers the updateSetting hook which drives UI and system sync
-        await game.settings.set(MODULE_ID, "leftSideCount", next);
-    }
+    const current = getFear();
+    const next = Math.clamp(current + delta, 0, getMaxFear());
+    if (next !== current) await game.settings.set(SYSTEM_ID, SYSTEM_FEAR_SETTING, next);
 }
 
 /**

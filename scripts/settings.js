@@ -128,11 +128,6 @@ export function registerSettings() {
         scope: "client", config: true, type: Boolean, default: true, onChange: () => checkAndHideSystemBar()
     });
 
-    game.settings.register(MODULE_ID, "leftSideCount", {
-        name: "Pip Count Left Side (Internal)", scope: "world", config: false, type: Number, default: 12
-    });
-
-    game.settings.register(MODULE_ID, "activeFear", { scope: "world", config: false, type: Number, default: 0 });
     game.settings.register(MODULE_ID, VISIBILITY_SETTING, { scope: "world", config: false, type: Boolean, default: true });
     game.settings.register(MODULE_ID, "largeTrackerPosition", { scope: "client", config: false, type: Object, default: { top: "100px", left: "100px" } });
 }

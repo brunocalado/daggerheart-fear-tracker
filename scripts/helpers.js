@@ -1,32 +1,24 @@
-import { MODULE_ID, SYSTEM_ID, SYSTEM_HOMEBREW_SETTING } from "./constants.js";
+import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING } from "./constants.js";
 import { getCustomTheme } from "./theme-api.js";
 
 // Owned exclusively by refreshAutoVisibility; not exported.
 let _autoHideTimer = null;
 
 /**
- * Reads the system's Homebrew setting to determine the configured max fear tokens.
- * Falls back to 12 if the setting is absent or unparseable.
+ * Highest Fear the system allows, from its Homebrew settings.
  * @returns {number}
  */
-export function getMaxFearTokens() {
-    const DEFAULT_MAX = 12;
-    try {
-        if (!game.settings.settings.has(`${SYSTEM_ID}.${SYSTEM_HOMEBREW_SETTING}`)) return DEFAULT_MAX;
-        const homebrewSetting = game.settings.get(SYSTEM_ID, SYSTEM_HOMEBREW_SETTING);
-        if (!homebrewSetting) return DEFAULT_MAX;
+export function getMaxFear() {
+    return game.system.settings.homebrew.maxFear;
+}
 
-        let configData = homebrewSetting;
-        if (typeof homebrewSetting === "string") {
-            try { configData = JSON.parse(homebrewSetting); } catch (e) { return DEFAULT_MAX; }
-        }
-        if (configData && typeof configData === "object" && "maxFear" in configData) {
-            return Number(configData.maxFear) || DEFAULT_MAX;
-        }
-        return DEFAULT_MAX;
-    } catch (err) {
-        return DEFAULT_MAX;
-    }
+/**
+ * Current Fear. Capped here because lowering the maximum leaves the stored value above it until
+ * a GM client corrects it, and players may draw in between.
+ * @returns {number}
+ */
+export function getFear() {
+    return Math.min(game.settings.get(SYSTEM_ID, SYSTEM_FEAR_SETTING), getMaxFear());
 }
 
 /**

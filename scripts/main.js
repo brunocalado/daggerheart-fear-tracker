@@ -1,7 +1,6 @@
-import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, VISIBILITY_SETTING } from "./constants.js";
-import { applyPulseColor, checkAndHideSystemBar, getMaxFearTokens } from "./helpers.js";
+import { MODULE_ID, SYSTEM_ID, SYSTEM_FEAR_SETTING, SYSTEM_HOMEBREW_SETTING, VISIBILITY_SETTING } from "./constants.js";
+import { applyPulseColor, checkAndHideSystemBar } from "./helpers.js";
 import { registerSettings } from "./settings.js";
-import { syncTrackerFromSystem, syncSystemFromTracker } from "./sync.js";
 import { toggleVisibilityUI } from "./controls.js";
 import { updatePips, reRender, initializeTracker } from "./renderer.js";
 import { registerTheme } from "./theme-api.js";
@@ -68,24 +67,16 @@ Hooks.once("ready", async () => {
     }
 });
 
-Hooks.on("updateSetting", (setting, change, options, userId) => {
-    if (setting.key === `${MODULE_ID}.leftSideCount`) {
-        const newValue = (change && typeof change.value !== "undefined") ? change.value : game.settings.get(MODULE_ID, "leftSideCount");
-        updatePips(newValue);
-        if (game.user.isGM) {
-            syncSystemFromTracker(getMaxFearTokens() - newValue);
-        }
-    }
+// The first write of a world setting fires createSetting and every later one updateSetting, so
+// listening to updateSetting alone misses the first Fear change of a new world.
+const FEAR_SETTING_KEYS = [SYSTEM_FEAR_SETTING, SYSTEM_HOMEBREW_SETTING].map(key => `${SYSTEM_ID}.${key}`);
+for (const hook of ["createSetting", "updateSetting"]) {
+    Hooks.on(hook, (setting) => {
+        if (FEAR_SETTING_KEYS.includes(setting.key)) updatePips();
+    });
+}
 
-    if (setting.key === `${SYSTEM_ID}.${SYSTEM_FEAR_SETTING}`) {
-        let fearValue = (change && typeof change.value !== "undefined") ? change.value : game.settings.get(SYSTEM_ID, SYSTEM_FEAR_SETTING);
-        if (typeof fearValue === "object" && fearValue !== null && "value" in fearValue) {
-            fearValue = fearValue.value;
-        }
-        const numericValue = Number(fearValue);
-        if (!isNaN(numericValue)) syncTrackerFromSystem(numericValue);
-    }
-
+Hooks.on("updateSetting", (setting) => {
     if (setting.key === `${MODULE_ID}.${VISIBILITY_SETTING}`) {
         toggleVisibilityUI();
     }

@@ -1,61 +1,43 @@
 import { MODULE_ID, VISIBILITY_SETTING } from "./constants.js";
-import { getMaxFearTokens, getThemeAsset, refreshAutoVisibility } from "./helpers.js";
-import { modifyCount, createControlBtn, createVisibilityBtn, setupDrag } from "./controls.js";
+import { getFear, getMaxFear, getThemeAsset, refreshAutoVisibility } from "./helpers.js";
+import { changeFear, createControlBtn, createVisibilityBtn, setupDrag } from "./controls.js";
 
 /**
- * Updates pip positions and opacity without rebuilding the DOM.
- * @param {number} leftSideCount
+ * Redraws the pips for the current Fear and brings an auto-hidden tracker back.
  */
-export function updatePips(leftSideCount) {
-    if (leftSideCount === undefined || leftSideCount === null || isNaN(leftSideCount)) return;
-    const totalPips = getMaxFearTokens();
-    updateUI(leftSideCount, totalPips);
+export function updatePips() {
+    updateUI();
     refreshAutoVisibility();
 }
 
 /**
- * Animates each pip wrapper to its correct position and opacity.
- * Falls back to reRender when the DOM pip count doesn't match totalPips (e.g. maxFear changed).
- * @param {number} leftSideCount
- * @param {number} totalPips
+ * Animates each pip wrapper to its correct position and opacity without rebuilding the DOM.
+ * Falls back to reRender when the DOM pip count doesn't match the maximum Fear (it changed).
  */
-export function updateUI(leftSideCount, totalPips) {
+export function updateUI() {
     const slider = document.getElementById("slider-bar");
     if (!slider) return;
 
-    const currentPipsDom = document.querySelectorAll(".pip-wrapper");
-    if (currentPipsDom.length !== totalPips) {
+    const totalPips = getMaxFear();
+    const pips = slider.querySelectorAll(".pip-wrapper");
+    if (pips.length !== totalPips) {
         reRender();
         return;
     }
 
-    const activeCount = totalPips - leftSideCount;
-    const sliderWidth = slider.clientWidth;
+    const fear = getFear();
+    const emptyPips = totalPips - fear;
+    // Active pips pack from the right edge: total width minus their combined width minus padding
+    const activeStart = slider.clientWidth - (fear * 28) - 15;
 
-    for (let i = 0; i < totalPips; i++) {
-        const wrapper = currentPipsDom[i];
-        if (!wrapper) continue;
+    pips.forEach((pip, i) => {
+        const isActive = i >= emptyPips;
+        const left = isActive ? activeStart + ((i - emptyPips) * 28) : (i * 28) + 15;
 
-        const inactiveImg = wrapper.querySelector(".pip-inactive");
-        const activeEl = wrapper.querySelector(".pip-active");
-        const isActive = i >= leftSideCount;
-        let targetLeft;
-
-        if (isActive) {
-            const activeIndex = i - leftSideCount;
-            // Right-side pips pack from the right edge: total width minus space for all active pips minus padding
-            const startX = sliderWidth - (activeCount * 28) - 15;
-            targetLeft = startX + (activeIndex * 28);
-        } else {
-            targetLeft = i * 28 + 15;
-        }
-
-        if (isNaN(targetLeft)) targetLeft = 0;
-
-        wrapper.style.left = `${targetLeft}px`;
-        if (inactiveImg) inactiveImg.style.opacity = isActive ? "0" : "1";
-        if (activeEl) activeEl.style.opacity = isActive ? "1" : "0";
-    }
+        pip.style.left = `${left}px`;
+        pip.querySelector(".pip-inactive").style.opacity = isActive ? "0" : "1";
+        pip.querySelector(".pip-active").style.opacity = isActive ? "1" : "0";
+    });
 }
 
 /**
@@ -110,9 +92,7 @@ export function renderLargeTracker() {
     slider.style.width = `${finalWidth}px`;
     slider.style.backgroundImage = `url(${getThemeAsset("slider")})`;
 
-    const totalPips = getMaxFearTokens();
-    let leftSideCount = game.settings.get(MODULE_ID, "leftSideCount");
-    if (leftSideCount > totalPips) leftSideCount = totalPips;
+    const totalPips = getMaxFear();
 
     const pipContainer = document.createElement("div");
     pipContainer.className = "pip-container";
@@ -170,13 +150,11 @@ export function renderLargeTracker() {
                 e.stopPropagation();
                 e.preventDefault();
             });
-            const pipIndex = i;
             pipWrapper.addEventListener("click", (e) => {
                 e.stopPropagation();
                 e.preventDefault();
-                const currentLeftSide = game.settings.get(MODULE_ID, "leftSideCount");
                 // Active pip (right side) removes fear; inactive pip (left side) adds it
-                modifyCount(pipIndex >= currentLeftSide ? 1 : -1);
+                changeFear(i >= getMaxFear() - getFear() ? -1 : 1);
             });
         }
 
@@ -187,8 +165,8 @@ export function renderLargeTracker() {
     if (isGM) {
         const showButtons = game.settings.get(MODULE_ID, "showControlButtons");
         if (showButtons) {
-            const minus = createControlBtn("minus", () => modifyCount(1));
-            const plus = createControlBtn("plus", () => modifyCount(-1));
+            const minus = createControlBtn("minus", () => changeFear(-1));
+            const plus = createControlBtn("plus", () => changeFear(1));
             sliderWrapper.appendChild(minus);
             sliderWrapper.appendChild(slider);
             sliderWrapper.appendChild(plus);
@@ -213,7 +191,7 @@ export function renderLargeTracker() {
         refreshAutoVisibility();
     }
 
-    updateUI(leftSideCount, totalPips);
+    updateUI();
 }
 
 /**
